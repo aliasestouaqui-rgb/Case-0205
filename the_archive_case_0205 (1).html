@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d10">
+<title>THE ARCHIVE — CASE 0205</title>
+<style>
+:root{--bg:#100d10;--panel:#191418;--panel2:#211a1e;--wine:#641f35;--red:#a23c4d;--gold:#b69a68;--paper:#e4dac8;--muted:#a99e9b;--line:#44343a;--green:#8fa88b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39202b 0%,#171116 38%,#0d0b0d 100%);color:var(--paper);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.shell{width:min(100% - 28px,980px);margin:0 auto;padding:26px 0 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 16px;color:var(--muted);font:11px/1.5 'Courier New',monospace;letter-spacing:2px}
+.brand{font-size:clamp(25px,6vw,42px);letter-spacing:5px;text-align:center;margin:36px 0 8px;color:var(--paper);font-weight:normal}
+.subtitle{text-align:center;color:var(--gold);font:11px 'Courier New',monospace;letter-spacing:3px;margin-bottom:34px}
+.panel{background:linear-gradient(145deg,rgba(35,26,31,.97),rgba(20,16,19,.98));border:1px solid var(--line);box-shadow:0 18px 55px #0008;padding:clamp(20px,5vw,36px);border-radius:3px}
+.login{max-width:520px;margin:0 auto}
+.kicker{font:11px 'Courier New',monospace;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+h1,h2,h3{font-weight:normal}
+h2{font-size:24px;margin:8px 0 20px}
+p{line-height:1.7;color:#d0c5ba}
+label{display:block;color:var(--muted);font:11px 'Courier New',monospace;letter-spacing:1.5px;margin:20px 0 8px}
+input{width:100%;background:#0e0b0e;border:1px solid #58434a;color:var(--paper);padding:15px 14px;outline:none;letter-spacing:3px}
+input:focus{border-color:var(--gold)}
+.btn{background:var(--wine);border:1px solid #8d4558;color:#f1e7da;padding:13px 18px;letter-spacing:1.5px;font:12px 'Courier New',monospace;text-transform:uppercase}
+.btn:hover{background:#7a2942}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--muted)}
+.full{width:100%;margin-top:16px}
+.notice{border-left:2px solid var(--red);padding:10px 14px;background:#2a171e;color:#cbbab8;font-size:13px;line-height:1.6;margin-top:20px}
+.error{color:#e58a8a;font:12px 'Courier New',monospace;margin-top:12px;min-height:18px}
+.header{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin:24px 0}
+.header h1{font-size:clamp(24px,5vw,34px);margin:0;letter-spacing:3px}
+.meta{font:10px/1.8 'Courier New',monospace;color:var(--muted);text-align:right;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:#171216;border:1px solid var(--line);padding:13px}
+.stat small{display:block;color:var(--muted);font:10px 'Courier New',monospace;letter-spacing:1px}
+.stat strong{display:block;margin-top:8px;font-size:17px;font-weight:normal}
+.progress{height:5px;background:#35272d;margin:12px 0 24px}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.section-title{font:11px 'Courier New',monospace;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px;margin:28px 0 14px}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.file{background:#191418;border:1px solid var(--line);padding:16px;text-align:left;color:var(--paper);min-height:112px}
+.file:hover:not(:disabled){border-color:var(--gold);background:#241a20}
+.file:disabled{opacity:.48;cursor:not-allowed}
+.file .num{font:10px 'Courier New',monospace;color:var(--red);letter-spacing:2px}
+.file strong{display:block;font-size:17px;font-weight:normal;margin:9px 0 5px}
+.file small{color:var(--muted);font:10px 'Courier New',monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.unlockbox{display:flex;gap:8px}
+.unlockbox input{flex:1;min-width:0}
+.message{border:1px solid var(--line);background:#151115;padding:16px;margin:10px 0}
+.message .from{font:10px 'Courier New',monospace;color:var(--red);letter-spacing:1px}
+.message p{margin-bottom:0}
+.document{background:#e3d9c7;color:#292323;padding:clamp(20px,5vw,38px);font-family:Georgia,serif;box-shadow:0 12px 35px #0006;max-width:760px;margin:18px auto}
+.document p,.document li{color:#302a28;line-height:1.75}
+.document h2,.document h3{color:#241e1d}
+.document .dochead{text-align:center;font:11px 'Courier New',monospace;letter-spacing:2px;border-bottom:1px solid #887d6d;padding-bottom:14px;margin-bottom:24px}
+.document .redacted{background:#252020;color:#252020;padding:0 20px}
+.docmeta{font:12px 'Courier New',monospace;line-height:1.8}
+.back{margin:0 0 16px}
+.footer{text-align:center;color:#74686b;font:10px 'Courier New',monospace;letter-spacing:1.5px;margin-top:42px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2025;border:1px solid var(--gold);padding:12px 18px;color:var(--paper);font:12px 'Courier New',monospace;box-shadow:0 8px 30px #0009;z-index:5;max-width:90vw;text-align:center}
+@media(max-width:620px){.files,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.header{display:block}.meta{text-align:left;margin-top:10px}.unlockbox{flex-direction:column}.brand{letter-spacing:3px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span>DEPARTAMENTO CENTRAL DE INVESTIGAÇÃO</span><span>REGISTRO 0205</span></div>
+  <section id="loginView">
+    <div class="brand">THE ARCHIVE</div>
+    <div class="subtitle">SISTEMA INTERNO · ACESSO RESTRITO</div>
+    <div class="panel login">
+      <div class="kicker">Autenticação necessária</div>
+      <h2>Banco de dados central</h2>
+      <p>O acesso a este sistema é monitorado. Insira a sequência de autorização fornecida ao investigador designado.</p>
+      <label for="initialCode">REFERÊNCIA DO CASO: 0205</label>
+      <input id="initialCode" autocomplete="off" placeholder="INSIRA A SEQUÊNCIA" maxlength="30">
+      <button class="btn full" onclick="initialLogin()">Acessar sistema</button>
+      <div id="loginError" class="error"></div>
+      <div class="notice">AVISO: alguns registros associados ao caso foram modificados. A integridade do arquivo não pode ser garantida.</div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="header">
+      <div><div class="kicker">Sessão autenticada</div><h1>THE ARCHIVE</h1></div>
+      <div class="meta">INVESTIGADOR: JOGADOR 02<br>CASO ATIVO: 0205<br>NÍVEL DE ACESSO: 01</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>CASO</small><strong>0205</strong></div>
+      <div class="stat"><small>ARQUIVOS LIBERADOS</small><strong id="count">1 / 8</strong></div>
+      <div class="stat"><small>STATUS</small><strong>EM ANDAMENTO</strong></div>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="section-title">ÍNDICE DE ARQUIVOS</div>
+    <div class="files" id="fileGrid"></div>
+
+    <div class="section-title">AUTORIZAÇÃO DE NOVO ACESSO</div>
+    <div class="panel">
+      <p>Insira uma sequência encontrada durante a investigação para consultar um registro restrito.</p>
+      <div class="unlockbox">
+        <input id="unlockCode" autocomplete="off" placeholder="CÓDIGO DE ACESSO">
+        <button class="btn" onclick="unlockCode()">Validar código</button>
+      </div>
+      <div id="unlockError" class="error"></div>
+    </div>
+
+    <div class="section-title">COMUNICAÇÕES INTERNAS</div>
+    <div class="message">
+      <div class="from">REMETENTE: SISTEMA CENTRAL · COMUNICADO 001</div>
+      <p>Bem-vindo, investigador. O CASO 0205 foi vinculado ao seu perfil. Consulte os arquivos disponíveis e siga os protocolos de segurança.</p>
+    </div>
+    <div id="secretMessages"></div>
+    <div class="footer">TODO REGISTRO DEIXA UM VESTÍGIO · THE ARCHIVE</div>
+  </section>
+
+  <section id="contentView" class="hidden">
+    <button class="btn secondary back" onclick="showDashboard()">← Voltar ao índice</button>
+    <div id="contentBody"></div>
+  </section>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const files = [
+ {id:1,title:"A CONVOCAÇÃO",desc:"Designação inicial do investigador.",code:"2413"},
+ {id:2,title:"O ARQUIVO DESAPARECIDO",desc:"Registros incompletos e versões conflitantes.",code:"CHRIS"},
+ {id:3,title:"A GRAVAÇÃO",desc:"Um registro de áudio recuperado.",code:"FREQUÊNCIA"},
+ {id:4,title:"A CONSTANTE",desc:"Evidências fotográficas não identificadas.",code:"CONSTANTE"},
+ {id:5,title:"ÍNDICE SILENCIOSO",desc:"Um projeto removido do arquivo oficial.",code:"ÍNDICE"},
+ {id:6,title:"O PROTETOR",desc:"Comunicações que não deveriam existir.",code:"AUSENTE"},
+ {id:7,title:"O RELATÓRIO FINAL",desc:"Conexões, conclusões e inconsistências.",code:"ORIGEM"},
+ {id:8,title:"A ÚLTIMA TESTEMUNHA",desc:"O último registro do caso.",code:"TESTEMUNHA"}
+];
+const defaultUnlocked=[1];
+let unlocked=JSON.parse(localStorage.getItem("archive_unlocked")||"null")||defaultUnlocked;
+let messages=JSON.parse(localStorage.getItem("archive_messages")||"[]");
+function norm(v){return (v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toUpperCase()}
+function save(){localStorage.setItem("archive_unlocked",JSON.stringify(unlocked));localStorage.setItem("archive_messages",JSON.stringify(messages))}
+function initialLogin(){
+ const v=norm(document.getElementById("initialCode").value);
+ if(v==="2413"){document.getElementById("loginView").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");render();}else{document.getElementById("loginError").textContent="ACESSO NEGADO. SEQUÊNCIA NÃO RECONHECIDA."}
+}
+document.getElementById("initialCode").addEventListener("keydown",e=>{if(e.key==="Enter")initialLogin()});
+function unlockCode(){
+ const v=norm(document.getElementById("unlockCode").value);
+ const f=files.find(x=>norm(x.code)===v);
+ const err=document.getElementById("unlockError");
+ if(!f){err.textContent="CÓDIGO NÃO RECONHECIDO.";return}
+ if(!unlocked.includes(f.id)){unlocked.push(f.id);save();render();toast("NOVO ARQUIVO DISPONÍVEL: "+f.title)}
+ else toast("ESTE ARQUIVO JÁ ESTÁ DISPONÍVEL.");
+ document.getElementById("unlockCode").value="";err.textContent="";
+}
+document.getElementById("unlockCode").addEventListener("keydown",e=>{if(e.key==="Enter")unlockCode()});
+function render(){
+ const grid=document.getElementById("fileGrid");grid.innerHTML="";
+ files.forEach(f=>{
+  const ok=unlocked.includes(f.id);
+  const b=document.createElement("button");b.className="file";b.disabled=!ok;
+  b.innerHTML=`<span class="num">ARQUIVO 00${f.id}</span><strong>${ok?f.title:"ARQUIVO BLOQUEADO"}</strong><small>${ok?f.desc:"ACESSO NÃO AUTORIZADO · 🔒"}</small>`;
+  if(ok)b.onclick=()=>openFile(f.id);grid.appendChild(b);
+ });
+ document.getElementById("count").textContent=unlocked.length+" / 8";
+ document.getElementById("progressBar").style.width=(unlocked.length/8*100)+"%";
+ const box=document.getElementById("secretMessages");box.innerHTML="";
+ if(unlocked.includes(2)){
+  box.innerHTML=`<div class="message"><div class="from">REMETENTE: DESCONHECIDO · PRIORIDADE: RESTRITA</div><p>Você não deveria ter conseguido acessar esse registro.<br><br>Se encontrou o arquivo, significa que alguém deixou uma cópia para você.<br><br>Não confie em todas as informações disponíveis no sistema.</p></div>`;
+ }
+}
+function showDashboard(){document.getElementById("contentView").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden")}
+function openFile(id){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("contentView").classList.remove("hidden");
+ const body=document.getElementById("contentBody");
+ if(id===1) body.innerHTML=`<div class="document"><div class="dochead">THE ARCHIVE<br>DEPARTAMENTO CENTRAL DE INVESTIGAÇÃO</div><h2>DOCUMENTO 001 — CARTA DE CONVOCAÇÃO</h2><div class="docmeta">REFERÊNCIA: 0205</div><p>AO INVESTIGADOR SELECIONADO,</p><p>Você foi provisoriamente designado para uma investigação anteriormente classificada como não solucionada.</p><p>O caso diz respeito ao desaparecimento de um investigador identificado em nossos registros como <b>CHRIS</b>.</p><p>A investigação original foi oficialmente encerrada após a declaração de sua morte presumida. Entretanto, nenhum corpo foi recuperado, e diversos registros relacionados ao caso permanecem incompletos.</p><p>Sua função será analisar a documentação remanescente, identificar possíveis inconsistências e determinar se a conclusão original ainda pode ser considerada válida.</p><p>Você não está autorizado a entrar em contato com antigos funcionários ou acessar arquivos restritos sem autorização prévia.</p><p>Novas instruções serão disponibilizadas por meio do sistema interno da organização.</p><h3>AVISO FINAL:</h3><p>Alguns documentos relacionados ao CASO 0205 foram alterados. Não presuma que o arquivo oficial contém toda a verdade.</p><p><b>BEM-VINDO À THE ARCHIVE.</b></p><div class="docmeta">AUTORIZAÇÃO: DEPARTAMENTO CENTRAL DE INVESTIGAÇÃO<br>STATUS: INVESTIGAÇÃO ATIVA</div></div>`;
+ else if(id===2) body.innerHTML=`<div class="document"><div class="dochead">THE ARCHIVE<br>REGISTRO DE PESSOAL — ACESSO RESTRITO</div><h2>ARQUIVO PESSOAL: CHRIS</h2><div class="docmeta">REFERÊNCIA: CR-0205<br>DEPARTAMENTO: INVESTIGAÇÕES<br>SITUAÇÃO FUNCIONAL: FALECIDO (MORTE PRESUMIDA)<br>CORPO RECUPERADO: NÃO<br>ÚLTIMA LOCALIZAÇÃO: <span class="redacted">DADO SUPRIMIDO</span></div><hr><p><b>HISTÓRICO FUNCIONAL</b></p><p>Chris foi designado ao departamento de investigação e possuía autorização para consultar diversos registros restritos.</p><p>Sua última atividade documentada está relacionada a uma investigação envolvendo evidências fotográficas não identificadas.</p><p>Após seu desaparecimento, seu registro funcional foi modificado. A versão original do documento não está disponível.</p><p><b>OBSERVAÇÃO:</b></p><p>As credenciais de acesso associadas a este funcionário nunca foram formalmente desativadas.</p><hr><p><b>REGISTRO DE ATIVIDADE</b></p><p>Funcionário: CHRIS<br>Status funcional: INATIVO<br>Credenciais: ATIVAS<br>Última autenticação: <span class="redacted">REGISTRO INDISPONÍVEL</span></p><p><i>Não foi possível determinar a origem da última autenticação.</i></p><div class="docmeta">FIM DO REGISTRO</div></div>`;
+ else{
+ const titles={3:"A GRAVAÇÃO",4:"A CONSTANTE",5:"ÍNDICE SILENCIOSO",6:"O PROTETOR",7:"O RELATÓRIO FINAL",8:"A ÚLTIMA TESTEMUNHA"};
+ body.innerHTML=`<div class="panel"><div class="kicker">Arquivo 00${id} · acesso autorizado</div><h2>${titles[id]}</h2><p>Este espaço está preparado para receber o conteúdo deste capítulo.</p><div class="notice">O documento ainda não foi inserido. O conteúdo será adicionado à medida que a investigação for desenvolvida.</div></div>`;
+ }
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2600)}
+</script>
+</body>
+</html>
